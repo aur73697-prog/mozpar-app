@@ -9,11 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Baixar APK da release
-        run: curl -L --fail -o MozPar.apk https://github.com/aur73697-prog/mozpar-app/releases/download/v222/MozPar-final-v222.apk
+        run: curl -L --fail -o MozPar.apk https://github.com/aur73697-prog/mozpar-app/releases/download/v223/MozPar-final-v223.apk
       - name: Guardar no repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add MozPar.apk
-          git diff --cached --quiet || git commit -m "APK v222 para download direto no site"
+          git diff --cached --quiet || git commit -m "APK v223 para download direto no site"
           git push
