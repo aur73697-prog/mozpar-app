@@ -1,0 +1,19 @@
+name: Copiar APK para o site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar APK da release
+        run: curl -L --fail -o MozPar.apk https://github.com/aur73697-prog/mozpar-app/releases/download/v15.1/MozPar-final-v217.apk
+      - name: Guardar no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MozPar.apk
+          git diff --cached --quiet || git commit -m "APK para download direto no site"
+          git push
