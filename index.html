@@ -54,7 +54,7 @@ h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:16px 0 34px;font-weigh
 </ol>
 </section>
 <script>
-const APK_URL='https://github.com/aur73697-prog/mozpar-app/releases/download/v15.1/MozPar-final-v217.apk';
+const APK_URL='/baixar';
 const downloadBtn=document.getElementById('downloadBtn');
 const progressBox=document.getElementById('progressBox');
 const statusEl=document.getElementById('status');
@@ -105,7 +105,7 @@ downloadBtn.addEventListener('click',async()=>{
     detail.textContent='Toca no botão abaixo para baixar diretamente.';
     note.textContent='Depois abre o ficheiro descarregado e confirma a instalação no Android.';
     installBtn.href=APK_URL;
-    installBtn.removeAttribute('download');
+    installBtn.download='MozPar.apk';
     installBtn.textContent='⬇ Baixar MozPar';
     installBtn.hidden=false;
     downloadBtn.textContent='⬇ Baixar MozPar';
